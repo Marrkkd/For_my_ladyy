@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Terisa ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif, system-ui;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #ffe6ea;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .gif-container img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #333;
+      margin-bottom: 25px;
+      min-height: 60px;
+      line-height: 1.4;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .yes-btn {
+      background-color: #ff4d6d;
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 77, 109, 0.3);
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.05);
+      background-color: #ff2a54;
+    }
+
+    .no-btn {
+      background-color: #e0e0e0;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="card">
+    <div class="gif-container">
+      <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHI1OHBhZmx3Znc1a281N2F0dGdzdzJydTh2NWpza3prMWs2cGkyYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cLS1cf3xm389a/giphy.gif" alt="Cute Cat" />
+    </div>
+    <h1 id="question">Hey Terisa... do you love me? 🥺</h1>
+    <div class="btn-group">
+      <button class="yes-btn" onclick="handleYes()">Yes</button>
+      <button class="no-btn" id="noBtn" onclick="handleNo()">No</button>
+    </div>
+  </div>
+
+  <script>
+    const prompts = [
+      { text: "Terisa, think again! 🥺", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnkzaThqYjRva3pjcWxxeGVpZmZ3cnhuaTZ1ODhhdHZscHRoMzdndSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L952348A05yy5g2uCB/giphy.gif" },
+      { text: "Are you really sure about that? 💔", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnJ2M2ZtZTZocTBpMmQ1NWNwbjcxZXF0d3JvZHR1Z296MGdrZXlsZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/d22UJ4j3vztKA/giphy.gif" },
+      { text: "Don't do this to me... 😭", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOG0zbThzMnB5czBrdm8yZnVyd3FwYmdmN3RvdzRyb28xNXdyM3l2dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ROF8Okr1YXxOmxmC5Z/giphy.gif" },
+      { text: "Just tap YES already, beautiful! 💕", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm4ydW13bnhjNmlud3JsdmdmMm8yaWg4Z3R5bTNkOTVjOXE4ZGtqMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OPU6wzx8JrHna/giphy.gif" }
+    ];
+
+    let count = 0;
+    let yesSize = 18;
+
+    function handleNo() {
+      const question = document.getElementById("question");
+      const gif = document.getElementById("gif");
+      const yesBtn = document.querySelector(".yes-btn");
+
+      if (count < prompts.length) {
+        question.innerText = prompts[count].text;
+        gif.src = prompts[count].gif;
+        count++;
+      } else {
+        question.innerText = "You have no choice left, Terisa! 😘";
+      }
+
+      // Make the Yes button grow bigger each time she clicks No
+      yesSize += 10;
+      yesBtn.style.fontSize = `${yesSize}px`;
+      yesBtn.style.padding = `${12 + count * 4}px ${28 + count * 8}px`;
+    }
+
+    function handleYes() {
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <div class="gif-container">
+          <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHJvd3BjdHJqMWc2YXZxN281MW10bmsxN2JmZnZwZXgxbmlxdTZtaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Happy Cat" />
+        </div>
+        <h1>I knew it! You love me a lot, Terisa! ❤️🥰</h1>
+      `;
+    }
+  </script>
+</body>
+</html>
+
